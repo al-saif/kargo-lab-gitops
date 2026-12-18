@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: kargo-demo
+    stage: prod
+  name: kargo-demo
+spec:
+  ports:
+  - name: http
+    nodePort: 32082
+    port: 80
+    targetPort: 80
+  selector:
+    app: kargo-demo
+  type: NodePort
